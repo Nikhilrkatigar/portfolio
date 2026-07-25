@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nikhil Katigar — Application Security</title>
+<title>Nikhil Katigar — Cloud Security · DevSecOps</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -92,7 +92,7 @@ nav.visible{opacity:1;}
 /* ══════════════════════════════════════
    HERO
 ══════════════════════════════════════ */
-#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:130px 0 70px;}
 #hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.06) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
 @keyframes gridMove{0%{background-position:0 0,0 0;}100%{background-position:60px 60px,60px 60px;}}
 
@@ -110,7 +110,17 @@ nav.visible{opacity:1;}
 @keyframes corePulse{0%,100%{opacity:.8;}50%{opacity:1;}}
 .orbit-label{position:absolute;font-family:'Share Tech Mono',monospace;font-size:.6rem;color:rgba(0,245,255,.5);letter-spacing:2px;white-space:nowrap;top:50%;left:50%;transform-origin:0 0;pointer-events:none;}
 
-.hero-content{position:relative;z-index:2;max-width:650px;padding:0 5%;}
+.hero-content{z-index:2;max-width:650px;padding:0 5%;}
+.hero-avatar-wrap{width:84px;height:84px;position:relative;margin-bottom:18px;opacity:0;animation:fadeUp .8s ease .15s forwards;}
+.hero-avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--cyan);box-shadow:0 0 25px rgba(0,245,255,.35),0 0 55px rgba(0,245,255,.12);position:relative;z-index:2;filter:contrast(1.05) saturate(1.05);}
+.avatar-ring{position:absolute;inset:-7px;border:1px solid rgba(0,245,255,.35);border-top-color:var(--green);border-radius:50%;z-index:1;animation:spin2d 7s linear infinite;}
+@media(min-width:769px) and (max-width:1279px){
+  .hero-avatar-wrap{width:130px;height:130px;margin-bottom:26px;}
+}
+@media(min-width:1280px){
+  .hero-avatar-wrap{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:190px;height:190px;margin-bottom:0;}
+}
+@keyframes spin2d{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 .hero-badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--green);border:1px solid var(--green);padding:4px 12px;margin-bottom:24px;letter-spacing:3px;}
 .hero-name{font-family:'Orbitron',monospace;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,var(--cyan) 50%,var(--green) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .glitch-wrap{position:relative;display:inline-block;}
@@ -189,7 +199,8 @@ nav.visible{opacity:1;}
 
 /* Education */
 .edu-card{background:var(--panel);border:1px solid var(--border);padding:40px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;position:relative;overflow:hidden;}
-.edu-card::before{content:'BCA';position:absolute;right:-10px;top:-20px;font-family:'Orbitron',monospace;font-size:6rem;font-weight:900;color:rgba(0,245,255,.03);pointer-events:none;}
+.edu-card{margin-bottom:20px;}
+.edu-card::before{content:'EDU';position:absolute;right:-10px;top:-20px;font-family:'Orbitron',monospace;font-size:6rem;font-weight:900;color:rgba(0,245,255,.03);pointer-events:none;}
 .edu-degree{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:6px;}
 .edu-institution{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--cyan);letter-spacing:1px;margin-bottom:6px;}
 .edu-meta{font-size:.85rem;color:var(--dim);}
@@ -270,6 +281,8 @@ nav.visible{opacity:1;}
   .section-wrap{padding:70px 5%;}
   .resume-download-bar{flex-direction:column;text-align:center;}
   .gallery-grid{grid-template-columns:1fr;}
+  #hero{align-items:flex-start;padding:100px 0 60px;min-height:auto;}
+  .hero-stats{gap:22px;flex-wrap:wrap;}
 }
 </style>
 </head>
@@ -305,6 +318,10 @@ nav.visible{opacity:1;}
   <div class="hex-bg" style="top:15%;left:2%;">0x4F574153 0x5345435552 0x4954590A</div>
   <div class="hex-bg" style="bottom:20%;right:2%;text-align:right;">OWASP XSS SQLI JWT RBAC<br>HTTP TLS DNS TCP CVE</div>
   <div class="hero-content">
+    <div class="hero-avatar-wrap" id="hero-avatar-wrap">
+      <div class="avatar-ring"></div>
+      <img class="hero-avatar-img" id="hero-avatar-img" src="" alt="Nikhil Katigar" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23071a24%22/%3E%3Ccircle cx=%2250%22 cy=%2238%22 r=%2218%22 fill=%22%23204854%22/%3E%3Cpath d=%22M16 90c5-24 25-34 34-34s29 10 34 34%22 fill=%22%23204854%22/%3E%3C/svg%3E'">
+    </div>
     <div class="hero-badge" id="hero-badge">[ APPLICATION SECURITY ]</div>
     <h1 class="hero-name" id="hero-name-el">
       <div class="glitch-wrap" id="hero-fname" data-text="NIKHIL">NIKHIL</div><br>
@@ -412,43 +429,61 @@ nav.visible{opacity:1;}
 const DEFAULT_DATA = {
   personal:{
     firstName:"NIKHIL",lastName:"KATIGAR",
-    badge:"APPLICATION SECURITY",
-    title:"Application Security · Cloud Security (AWS) · MERN Stack",
-    summary:"Security-focused BCA final-year student (CGPA 9.1) with strong foundations in Linux internals, networking, and AWS. Building and securing full-stack applications with a hacker's mindset.",
+    badge:"CLOUD SECURITY · DEVSECOPS",
+    title:"Cloud Security (AWS) · DevSecOps · MERN Full-Stack",
+    summary:"BCA graduate (CGPA 8.9) heading into an MCA in Information Security at Jain University, Bangalore. 50+ bank security audits, live freelance full-stack delivery, and a growing bench of self-built security tooling — all pointed at one target: Cloud Security & DevSecOps engineering.",
+    avatar:"https://res.cloudinary.com/ewnoiyba/image/upload/v1785000542/ChatGPT_Image_Jul_25_2026_10_26_22_PM_lttuu2.png",
     location:"Hubli, Karnataka, India",
     email:"nikhilkatigar76@gmail.com",
     phone:"8904286980",
     linkedin:"https://linkedin.com/in/nikhil-katigar-92991931a",
-    github:"https://github.com/Nikhilrkatigar",
-    statCgpa:"9.1",statAudits:"50+",statCerts:"5",statProjects:"3"
+    github:"https://github.com/Nikhilrkatigar?tab=repositories",
+    statCgpa:"9",statAudits:"50+",statCerts:"5",statProjects:"15+"
   },
   skills:[
-    {icon:"🛡️",name:"Security & Networking",tags:["OWASP","JWT","RBAC","Rate Limiting","HTTP/HTTPS","TCP/IP","DNS","Linux Systems"]},
-    {icon:"☁️",name:"Cloud (AWS)",tags:["IAM","VPC","Secure Config","Secret Mgmt","AWS Fundamentals"]},
+    {icon:"🛡️",name:"Security & Networking",tags:["OWASP Top 10","JWT","RBAC","Rate Limiting","HTTP/HTTPS","TCP/IP","DNS","Linux Internals"]},
+    {icon:"☁️",name:"Cloud (AWS)",tags:["IAM","VPC","Secure Config","Secrets Mgmt","AWS Fundamentals","Cloud Practitioner (in progress)"]},
+    {icon:"🔁",name:"DevSecOps & Automation",tags:["CI/CD Pipeline Security","GitHub Actions","Python Automation","OCR / PDF Pipelines","OpenCV / Computer Vision"]},
     {icon:"⚙️",name:"Backend",tags:["Node.js","Express.js","REST APIs","MongoDB","MySQL"]},
-    {icon:"🎨",name:"Frontend",tags:["React.js","JavaScript ES6+","HTML5","CSS3"]},
+    {icon:"🎨",name:"Frontend",tags:["React.js","Electron","JavaScript ES6+","HTML5","CSS3"]},
     {icon:"🔧",name:"Tools & Systems",tags:["Git / GitHub","Postman","Ubuntu Linux","Windows 11"]}
   ],
   projects:[
-    {type:"NODE.JS · SECURITY TOOL",name:"Web Vulnerability Scanner",desc:"Custom tool detecting common web vulnerabilities with structured reporting and modular scanning architecture.",features:["Detects SQLi patterns, XSS reflection, header misconfigurations","HTTP request/response analysis engine","Modular structure for extensibility","Generates structured vulnerability reports"]},
-    {type:"MERN · FULL STACK",name:"Secure College Attendance Portal",desc:"Production-grade attendance management with JWT auth, RBAC, and Twilio SMS integration.",features:["JWT authentication & role-based access control","Secure REST APIs with server-side validation","Twilio SMS with secure environment config","Production-ready backend architecture"]},
-    {type:"CLIENT-SIDE · PRIVACY",name:"PhishGuard — URL Security Scanner",desc:"Privacy-first phishing detection tool that analyzes URL threat patterns entirely client-side.",features:["Client-side phishing detection (no server dependency)","URL threat pattern analysis engine","Privacy-focused architecture"]}
+    {type:"DEVSECOPS · CI/CD SECURITY",name:"SecureCI — Pipeline Security Scanner",desc:"CI/CD pipeline security scanner built to catch misconfigurations and vulnerable dependencies before deploy. IEEE Technotsav finalist.",features:["Scans CI/CD pipeline configs for security misconfigurations","Flags vulnerable / outdated dependencies","IEEE Technotsav — National Finalist","Built with real DevSecOps workflows in mind"]},
+    {type:"COMPUTER VISION · HACKATHON",name:"YOLOv8 PPE Safety Detection System",desc:"Real-time PPE compliance detection system using YOLOv8. Built with Team ByteForge — 1st Runner-Up at CodeFiesta 6.0.",features:["Real-time object detection with YOLOv8","Detects helmet / vest / PPE compliance on-site","1st Runner-Up — CodeFiesta 6.0","Team ByteForge"]},
+    {type:"CLIENT-SIDE · PRIVACY",name:"PhishGuard — URL Security Scanner",desc:"Privacy-first phishing detection tool that analyzes URL threat patterns entirely client-side, no server dependency.",features:["Client-side phishing detection engine","URL threat pattern analysis","Zero server dependency — fully privacy-preserving"]},
+    {type:"NODE.JS · SECURITY TOOL",name:"Web Vulnerability Scanner",desc:"Custom tool detecting common web vulnerabilities with structured reporting and a modular scanning architecture.",features:["Detects SQLi patterns, XSS reflection, header misconfigs","HTTP request/response analysis engine","Modular architecture for extensibility","Generates structured vulnerability reports"]},
+    {type:"FREELANCE · MERN STACK",name:"SVT Oils — Full-Stack Ordering Platform",desc:"Complete MERN ordering system built for a live freelance client — 44-product catalog, OTP login, and a full admin panel.",features:["44-product catalog with OTP-based login","Admin panel for order & inventory management","Delivered end-to-end for a paying client","Followed up with a professional business quotation for the client"]},
+    {type:"MERN · CMS PLATFORM",name:"NEXUS — Inter-College Fest Platform",desc:"16-page fest management platform built for Global College, with a full role-based CMS for organizers.",features:["React + Node + MongoDB, 16 pages","Role-based CMS for event organizers","Built and shipped for a real college fest"]},
+    {type:"PYTHON · AUTOMATION",name:"PDF → Excel Pricelist Extraction",desc:"Automation tool that extracted 2,220 products from Schneider Electric PDF pricelists directly into structured Excel — freelance delivery.",features:["Parses complex multi-page PDF pricelists","Extracted 2,220 products into clean structured Excel","Removed hours of manual data entry for the client"]},
+    {type:"COMPUTER VISION · PYTHON",name:"Automated Box-Counting System",desc:"CV tool using seam detection and centroid tracking to automatically count boxes/units from video or image input.",features:["Seam detection for object boundary separation","Centroid tracking for accurate counting","Built with OpenCV"]},
+    {type:"DESKTOP · REACT + ELECTRON · IN PROGRESS",name:"Betel Nut Shop Management System",desc:"Desktop inventory app for a betel nut trading shop with a complex multi-level stock/lot genealogy system.",features:["React + Electron desktop application","Multi-level stock & lot genealogy tracking","Actively in development"]}
   ],
   experience:[
-    {role:"Site Management & CMS Administrator",company:"UPSKILLWAY · FREELANCE",period:"Current",desc:"Managing website content, CMS configuration, performance monitoring, and backend issue resolution."},
-    {role:"Freelance Financial Auditing Specialist",company:"INDEPENDENT",period:"2021 — Present",desc:"Conducted 50+ financial audits ensuring regulatory compliance, identified discrepancies, improved reporting accuracy."}
+    {role:"Freelance Full-Stack Developer & Security Auditor",company:"INDEPENDENT · REMOTE",period:"Feb 2026 — Present",desc:"Remote bank security auditing across multiple CA firms, alongside freelance full-stack delivery — SVT Oils ordering platform, Sakthi Software website, and automation tooling for clients including Schneider Electric and BMRCL."},
+    {role:"Site Management & Security Engineer",company:"UPSKILLWAY",period:"Full-Time · Ended Feb 2026",desc:"Managed site security, CMS configuration, performance monitoring, and backend issue resolution."},
+    {role:"Freelance Financial Auditing Specialist",company:"INDEPENDENT",period:"2021 — Present",desc:"Conducted 50+ financial audits ensuring regulatory compliance, identifying discrepancies, and improving reporting accuracy."}
   ],
   certifications:[
     {icon:"🔐",text:"Tata — Cybersecurity Analyst"},
     {icon:"🌐",text:"Deloitte AU — Cyber Simulation"},
     {icon:"📡",text:"Telstra AU — Cyber Simulation"},
     {icon:"🛡️",text:"AIG — Shields Up"},
-    {icon:"📊",text:"Celonis — Process Mining Audit Professional"}
+    {icon:"📊",text:"Celonis — Process Mining Audit Professional"},
+    {icon:"🎓",text:"CompTIA Security+ — In Progress (Integrated with MCA, Jain University)"}
   ],
   education:[
-    {degree:"Bachelor of Computer Applications",institution:"Global College of Management, IT & Commerce",meta:"Expected Graduation: August 2026 · Hubli, Karnataka, India",cgpa:"9.1",cgpaLabel:"CGPA"}
+    {degree:"Master of Computer Applications — Information Security",institution:"Jain (Deemed-to-be University), Bangalore — Jayanagar Campus",meta:"CompTIA Security+ integrated · Starts August 2026",cgpa:"2028",cgpaLabel:"EXP. GRADUATION"},
+    {degree:"Bachelor of Computer Applications",institution:"Global College of Computer Application, Hubli",meta:"Karnatak University · Reg No: U02CG23S0087 · Graduated August 2026",cgpa:"8.9",cgpaLabel:"CGPA (FINAL)"}
   ],
-  gallery:[],
+  gallery:[
+    {title:"CodeFiesta 6.0 — 1st Runner-Up",caption:"Team ByteForge placed 1st Runner-Up with a YOLOv8-based PPE safety detection system.",tag:"achievement",date:""},
+    {title:"IEEE Technotsav — SecureCI Finalist",caption:"National finalist with SecureCI, a CI/CD pipeline security scanner.",tag:"achievement",date:""},
+    {title:"Hackfest 2026 — NMAMIT",caption:"Built ColdTrace, a logistics/cold-chain tracking concept, with Team ColdTrace.",tag:"hackathon",date:""},
+    {title:"FusionX 2026 — Presidency University",caption:"Participated in FusionX 2026 hackathon.",tag:"hackathon",date:""},
+    {title:"JAIN Vision to Venture — Kavach Pitch",caption:"Pitched Kavach, a family scam-alert app concept, in JAIN's Idea Challenge.",tag:"event",date:""},
+    {title:"Jain University Deeksharambh 2026",caption:"Completed the full pre-reporting activity series ahead of joining the MCA program.",tag:"event",date:""}
+  ],
   resume:{filename:"", dataUrl:"", label:"Nikhil Katigar — Resume"}
 };
 
@@ -470,6 +505,8 @@ function renderAll(){
   document.getElementById('hero-lname').textContent=p.lastName;
   document.getElementById('hero-lname').dataset.text=p.lastName;
   document.getElementById('hero-badge').textContent='[ '+p.badge+' ]';
+  const avatarEl=document.getElementById('hero-avatar-img');
+  if(p.avatar){ avatarEl.src=p.avatar; }
   document.getElementById('hero-title-el').textContent=p.title;
   document.getElementById('hero-summary-el').textContent=p.summary;
   document.getElementById('stat-cgpa').textContent=p.statCgpa;
@@ -629,7 +666,7 @@ const bootLines=[
   {text:'  ██║ ╚████║██║  ██╗    ██║     ╚██████╔╝██║  ██║   ██║   ██║  ██║███████╗',cls:'boot-info',delay:240},
   {text:'  ╚═╝  ╚═══╝╚═╝  ╚═╝   ╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚══════╝',cls:'boot-info',delay:300},
   {text:'',delay:400},
-  {text:'  NIKHIL KATIGAR SECURITY PORTFOLIO v2.6.1  [KERNEL: APPSEC-CORE]',cls:'boot-white',delay:500},
+  {text:'  NIKHIL KATIGAR SECURITY PORTFOLIO v3.0.0  [KERNEL: APPSEC-CORE]',cls:'boot-white',delay:500},
   {text:'  ─────────────────────────────────────────────────────────────────',cls:'boot-dim',delay:560},
   {text:'',delay:620},
   {text:'  [  OK  ] Starting linux-firmware-loader...',cls:'boot-ok',delay:700},
@@ -654,7 +691,7 @@ const bootLines=[
   {text:'  nikhil@appsec:~$ whoami',cls:'boot-white',delay:4600},
   {text:'  Application Security Engineer | Cloud Security | MERN Developer',cls:'boot-info',delay:4900},
   {text:'  nikhil@appsec:~$ uname -a',cls:'boot-white',delay:5100},
-  {text:'  APPSEC-CORE 5.4.0 #1 SMP CGPA=9.1 x86_64 GNU/Linux',cls:'boot-info',delay:5300},
+  {text:'  APPSEC-CORE 5.4.0 #1 SMP CGPA=8.9 x86_64 GNU/Linux',cls:'boot-info',delay:5300},
   {text:'  nikhil@appsec:~$ ./launch_portfolio.sh',cls:'boot-white',delay:5500},
   {text:'  Launching portfolio interface...',cls:'boot-dim',delay:5800},
   {text:'  [##################################################] 100%',cls:'boot-ok',delay:6200},
